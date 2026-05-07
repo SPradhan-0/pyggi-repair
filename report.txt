@@ -1,0 +1,94 @@
+﻿1. Installation and Environment
+Setup
+* Downloaded PyGGI source code from the official GitHub repository
+* Created a Python virtual environment for dependency management
+Compatibility Issue
+* Encountered ModuleNotFoundError with Python 3.13
+* Cause: distutils removed from newer Python versions
+* Fixed by installing setuptools for legacy support required by PyGGI
+Installed Dependencies
+* pyggi
+* pytest
+* astor
+* setuptools
+
+
+2. Experimental Setup
+Target Project
+* Created custom project directory:
+sample/calc_bug_python/
+   * Buggy Program (calc.py)
+   * Implemented calculator application
+   * Introduced intentional bug in subtraction function
+   * Incorrect code:
+return a + b
+      *       * Expected behavior:
+return a - b
+         * Test Suite (test_calc.py)
+         * Added unit tests for:
+         * Addition
+         * Subtraction
+         * Multiplication
+         * Division
+Configuration (.pyggi.config)
+         * Linked target file with pytest framework
+         * Configured PyGGI repair settings
+
+
+         3. PyGGI Parameters
+Repair Configuration
+         * Algorithm: Local Search (Tabu Search)
+         * Granularity: line mode
+         * Search Budget:
+         * 10 Epochs
+         * 100 Iterations per epoch
+Repair Operators
+         * Line Insertion
+         * Line Deletion
+         * Line Replacement
+Execution Command
+         * python repair_python.py --project_path ../sample/calc_bug_python --epoch 10 --iter 100
+
+
+         4. Progress and Results
+Initial State
+         * Original fitness score: 1.0
+         * Failed test case: subtraction operation
+Repair Discovery
+         * Successful patch found during:
+         * Epoch 2
+         * Iteration 18
+Performance
+         * Repair search completed in 4.268 seconds
+Final Outcome
+         * Final fitness score: 0
+         * All tests passed successfully
+Repair Logic
+         * PyGGI applied a LineReplacement operation
+         * Replaced buggy addition statement with correct subtraction logic
+Before
+         * return a + b
+After
+         * return a - b
+
+
+         5. Modifications Made
+PyGGI Framework
+         * No modifications made to the PyGGI source code
+Test Suite Adjustment
+         * Added pytest fixture to print runtime output:
+runtime: 0.0014
+            * Purpose
+            * Required for PyGGI’s default parser
+            * Allowed framework to correctly evaluate:
+            * Fitness score
+            * Patch validity
+            * Execution status
+
+
+            6. Final Verification
+Manual Test Execution
+            * All tests passed successfully
+Final Results
+            * Test Results: 4 passed
+            * Execution Runtime: 0.0014 seconds
